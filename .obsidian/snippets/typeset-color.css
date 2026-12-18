@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Typeset — color
+   Light and dark palettes, and the roles that map them onto Obsidian.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Light
+   -------------------------------------------------------------------------- */
+body.theme-light {
+  --ed-paper: #fcfdfe;    /* the page */
+  --ed-desk: #e8ecf0;     /* everything the page rests on */
+  --ed-ink: #1f252c;
+  --ed-accent: #2a5d8f;
+  --ed-h3: #4a6a8a;       /* greyer than the links so ### doesn't look clickable */
+  --ed-emph: #000000;     /* black: bold */
+  --ed-link: #2161ab;     /* a touch more saturated than --ed-accent */
+  --ed-link-hover: #174a85;
+  --ed-slate: #5a6876;
+  --ed-grey: #6c737b;
+  --ed-rule: #c9cfd5;
+  --ed-quiet: #5e6874;                 /* muted UI text & icons (4.5:1 on the desk) */
+  --ed-tint: rgba(31, 37, 44, 0.045); /* subtle hover/active wash */
+
+  --background-primary: var(--ed-paper);
+  --background-primary-alt: #f1f4f7;
+
+  --text-normal: var(--ed-ink);
+  --text-muted: #5b6672;
+  --text-faint: #75808b;
+  --text-accent: var(--ed-accent);
+  --text-accent-hover: #1f4a74;
+
+  --text-selection: rgba(42, 93, 143, 0.16);
+
+  --text-highlight-bg: rgba(245, 195, 70, 0.22);        /* dim amber wash */
+  --text-highlight-bg-active: rgba(245, 195, 70, 0.34);
+  --ed-highlight-edge: #c08317;                         /* deeper amber line */
+
+  --blockquote-color: var(--ed-grey);
+  --blockquote-border-color: var(--ed-rule);
+
+  /* Controls (buttons, dropdowns, fields, toggles): cool greys to match the
+     paper, instead of Obsidian's neutral ones */
+  --interactive-normal: #ffffff;
+  --interactive-hover: #f1f4f7;
+  --background-modifier-border: #dde2e7;
+  --background-modifier-border-hover: #cbd2d9;
+  --background-modifier-border-focus: #b4bdc7;
+  --background-modifier-form-field: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   2. Dark
+   Hierarchy by brightness, not hue: dim body < bright headings/bold; amber
+   only for links; h3 is a desaturated sand. Weights step down one notch
+   because light-on-dark looks heavier.
+   -------------------------------------------------------------------------- */
+body.theme-dark {
+  --ed-paper: #22262c;    /* the page: raised surfaces are lighter in dark UIs */
+  --ed-desk: #131619;     /* everything the page rests on */
+  --ed-ink: #b4bac2;      /* dimmed off-white: wide brightness gap below bold */
+  --ed-accent: #c9a26e;   /* muted amber: links */
+  --ed-h3: #b3a58e;       /* desaturated sand, distinct from the link amber */
+  --ed-emph: #ffffff;     /* pure white: bold */
+  --ed-bright: #ffffff;   /* pure white: h1, h2, title */
+  --ed-link: var(--ed-accent);
+  --ed-link-hover: var(--text-accent-hover);
+  --ed-slate: #8d9aa8;
+  --ed-grey: #98a0a9;
+  --ed-rule: #464d56;
+  --ed-quiet: #7a8591;
+  --ed-tint: rgba(220, 227, 234, 0.05);
+
+  --background-primary: var(--ed-paper);
+  --background-primary-alt: #262b32;
+
+  --text-normal: var(--ed-ink);
+  --text-muted: #9ba6b2;
+  --text-faint: #77828e;
+  --text-accent: var(--ed-accent);
+  --text-accent-hover: #dcbd94;
+
+  --text-highlight-bg: rgba(225, 185, 90, 0.10);       /* dim interior */
+  --text-highlight-bg-active: rgba(225, 185, 90, 0.18);
+  --ed-highlight-edge: rgba(225, 185, 90, 0.85);       /* bright amber outline */
+  --text-selection: rgba(200, 210, 220, 0.16);
+
+  --blockquote-color: var(--ed-grey);
+  --blockquote-border-color: var(--ed-rule);
+
+  /* Controls: Obsidian's neutral greys read as brown against the cool paper,
+     so buttons, dropdowns, fields and toggles get blue-grey equivalents */
+  --interactive-normal: #2e343c;
+  --interactive-hover: #383f48;
+  --background-modifier-border: #343a43;
+  --background-modifier-border-hover: #414851;
+  --background-modifier-border-focus: #505862;
+  --background-modifier-form-field: #1a1d22;
+
+  --h1-weight: 600;
+  --h2-weight: 500;
+  --h3-weight: 500;
+  --h4-weight: 500;
+  --h5-weight: 500;
+  --h6-weight: 500;
+  --bold-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   3. Shared color roles (both modes)
+   -------------------------------------------------------------------------- */
+body.theme-light,
+body.theme-dark {
+  --link-color: var(--ed-link);
+  --link-color-hover: var(--ed-link-hover);
+  --link-external-color: var(--ed-link);
+  --link-external-color-hover: var(--ed-link-hover);
+  --link-unresolved-color: var(--ed-link);
+  --link-unresolved-opacity: 0.6;
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+
+  --bold-color: var(--ed-emph);
+  --italic-color: var(--text-normal);   /* italic is shown by the slant alone */
+
+  --h1-color: var(--ed-bright, var(--text-normal));
+  --h2-color: var(--ed-bright, var(--text-normal));
+  --h3-color: var(--ed-h3);
+  --h4-color: var(--ed-slate);
+  --h5-color: var(--ed-slate);
+  --h6-color: var(--ed-slate);
+  --inline-title-color: var(--ed-bright, var(--text-normal));
+
+  /* Code blocks: a faint wash over whatever is behind */
+  --code-background: var(--ed-tint);
+}
+
+/* --------------------------------------------------------------------------
+   4. Syntax highlighting
+   Muted, mid-chroma hues at similar brightness so code reads as texture, not
+   confetti. Comments recede (faint + italic); functions borrow the link amber.
+   -------------------------------------------------------------------------- */
+body.theme-dark {
+  --code-normal: var(--ed-ink);
+  --code-comment: #77828e;
+  --code-punctuation: #8d9aa8;
+  --code-operator: #a39cae;
+  --code-keyword: #b392b0;      /* dusty mauve */
+  --code-function: #d1b184;     /* amber, lighter than links */
+  --code-string: #a3b58a;       /* sage */
+  --code-value: #d19a7c;        /* clay: numbers, constants */
+  --code-property: #8fb3b8;     /* grey teal */
+  --code-tag: #c98a85;
+  --code-important: #c98a85;
+}
+
+body.theme-light {
+  --code-normal: var(--ed-ink);
+  --code-comment: #75808b;
+  --code-punctuation: #5a6876;
+  --code-operator: #6e5f86;
+  --code-keyword: #8a4f7d;      /* plum */
+  --code-function: #2a5d8f;
+  --code-string: #4d7a3f;
+  --code-value: #a85a2c;
+  --code-property: #2f7478;
+  --code-tag: #a3463f;
+  --code-important: #a3463f;
+}
+
+body.theme-light,
+body.theme-dark {
+  /* the Python/other token classes Obsidian doesn't map to the vars above */
+  .cm-s-obsidian span.cm-comment,
+  .token.comment { font-style: italic; }
+}

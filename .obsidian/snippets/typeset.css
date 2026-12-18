@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Typeset — book typography in a quiet reading room
+   For Obsidian's Default theme (no community theme).
+
+   Files (enable together):
+     typeset.css          typography + content elements (this file)
+     typeset-color.css    color palettes, light and dark
+     typeset-zen.css      interface chrome, panes, print
+     typeset-claudian.css Claudian chat companion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Typography (mode-independent)
+   -------------------------------------------------------------------------- */
+body {
+  /* Newsreader is a variable font with an optical-size axis (6–72). Named
+     cuts like "Newsreader 9pt" are used if installed; otherwise the axis is
+     set directly below (--ed-opsz-*), which gives the same result. */
+  --font-text-theme: "Newsreader 9pt", "Newsreader", "Newsreader Text", Georgia, serif;
+  --font-text: var(--font-text-theme);
+  --font-monospace-theme: "Monaspace Krypton", "Monaspace Krypton NF", "Courier Prime", monospace;
+  --font-monospace: var(--font-monospace-theme);
+
+  --line-height-normal: 1.5;
+  --file-line-width: 34em;
+  --p-spacing: 0.6em;            /* reading view gap between paragraphs */
+  --ed-blank-line: 0.6em;         /* Live Preview: height of a blank line */
+  --ed-title-gap: 0.6em;          /* space below the file name */
+  --list-spacing: 0.14em;         /* gap between list items (default 0.075em) */
+  --ed-list-gap: 0.85em;          /* reading view: space around a whole list */
+  --code-size: 0.8em;             /* Monaspace has a taller x-height than Courier Prime */
+
+  /* Headings: same serif, weight for hierarchy, no small caps, no tracking */
+  --h1-font: var(--font-text);
+  --h2-font: var(--font-text);
+  --h3-font: var(--font-text);
+  --h4-font: var(--font-text);
+  --h5-font: var(--font-text);
+  --h6-font: var(--font-text);
+
+  /* Optical sizes: a sturdy text cut for the body, finer display cuts as
+     the type gets bigger — the way a book is set from more than one master. */
+  --ed-opsz-text: 14;
+  --ed-opsz-h3: 20;
+  --ed-opsz-h2: 28;
+  --ed-opsz-h1: 40;
+  --ed-opsz-title: 60;
+
+  --h1-size: 1.6em;
+  --h2-size: 1.3em;
+  --h3-size: 1.1em;
+  --h4-size: 1em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+
+  --h1-weight: 700;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --bold-weight: 600;
+
+  --h1-line-height: 1.15;
+  --h2-line-height: 1.2;
+  --h3-line-height: 1.2;
+  --h4-line-height: 1.2;
+  --h5-line-height: 1.2;
+  --h6-line-height: 1.2;
+
+  --h1-letter-spacing: 0;
+  --h2-letter-spacing: 0;
+  --h3-letter-spacing: 0;
+  --h4-letter-spacing: 0;
+  --h5-letter-spacing: 0;
+  --h6-letter-spacing: 0;
+
+  --h1-variant: normal;
+  --h2-variant: normal;
+  --h3-variant: normal;
+  --h4-variant: normal;
+  --h5-variant: normal;
+  --h6-variant: normal;
+
+  --h1-style: normal;
+  --h2-style: normal;
+  --h3-style: normal;
+  --h4-style: normal;
+  --h5-style: normal;
+  --h6-style: normal;
+
+  --inline-title-font: var(--font-text);
+  /* The file name is the title page: large, light, in the display cut */
+  --inline-title-size: 2.2em;
+  --inline-title-weight: 500;
+  --inline-title-line-height: 1.1;
+  --inline-title-variant: normal;
+  --inline-title-style: normal;
+
+  /* Block quotes: thin rule, no tint, upright */
+  --blockquote-border-thickness: 1px;
+  --blockquote-background-color: transparent;
+  --blockquote-font-style: normal;
+}
+
+/* Body size scoped to notes, so the interface keeps its own size */
+.markdown-source-view,
+.markdown-preview-view {
+  --font-text-size: 20px;
+}
+
+/* Enforce the serif even if a font is set in Settings → Appearance */
+.markdown-source-view,
+.markdown-preview-view,
+.inline-title {
+  font-family: var(--font-text-theme);
+}
+
+/* Sturdy rendering. Kerning and common ligatures are on by default; they are
+   stated so a font setting can't turn them off. */
+.markdown-source-view .cm-content,
+.markdown-preview-view,
+.inline-title {
+  font-weight: 400;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-caps: normal;
+  -webkit-font-smoothing: auto;
+}
+
+/* No small caps or tracking anywhere in headings; lines break evenly */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view :is(.HyperMD-header, .cm-header),
+.inline-title {
+  font-family: var(--font-text-theme);
+  font-variant: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* Optical sizing */
+.markdown-source-view .cm-content,
+.markdown-preview-view {
+  font-variation-settings: "opsz" var(--ed-opsz-text);
+}
+.markdown-rendered h3,
+.markdown-source-view .HyperMD-header-3 {
+  font-variation-settings: "opsz" var(--ed-opsz-h3);
+}
+.markdown-rendered h2,
+.markdown-source-view .HyperMD-header-2 {
+  font-variation-settings: "opsz" var(--ed-opsz-h2);
+}
+.markdown-rendered h1,
+.markdown-source-view .HyperMD-header-1 {
+  font-variation-settings: "opsz" var(--ed-opsz-h1);
+}
+.inline-title {
+  font-variation-settings: "opsz" var(--ed-opsz-title);
+  letter-spacing: -0.012em;   /* display sizes want a hair less air */
+}
+
+/* Old-style figures in running text sit in the line like lowercase letters;
+   headings, tables and code keep lining figures. */
+.markdown-source-view .cm-content,
+.markdown-preview-view {
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6, code, pre),
+.markdown-source-view :is(.HyperMD-header, .cm-inline-code, .HyperMD-codeblock),
+.inline-title {
+  font-variant-numeric: lining-nums;
+}
+
+/* Avoid stranded last words; never break a line after just two letters */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(p, li, blockquote, .cm-line) {
+  text-wrap: pretty;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+/* The sheet: generous head margin, so the title has room to breathe */
+.workspace-split.mod-root :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller) {
+  --file-margins: 2.2rem 2.5rem 4rem;
+}
+
+/* ## headings: a thin rule underneath, in the quiet rule color */
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  border-bottom: 1px solid var(--ed-rule);
+  padding-bottom: 0.2em;
+}
+
+/* A ### heading right after a ## heading: the blank line between them is
+   shrunk (Live Preview) or collapsed (Reading), so add real space above.
+   The body prefix raises specificity above Obsidian's own heading margins. */
+body .markdown-rendered :is(h3, .el-h3) {
+  margin-block-start: 0.9em;
+}
+body .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 {
+  padding-top: 0.6em;
+}
+
+/* Headings belong to what follows: more air above than below */
+body .markdown-rendered :is(h1, h2) {
+  margin-block: 1.3em 0.5em;
+}
+body .markdown-rendered :is(h3, h4, h5, h6) {
+  margin-block-end: 0.35em;
+}
+body .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2) {
+  padding-top: 0.75em;
+}
+body .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-3, .HyperMD-header-4) {
+  padding-bottom: 0.1em;
+}
+
+/* Paragraphs: spaced, never indented */
+.markdown-rendered p {
+  text-indent: 0;
+  margin-block: 0 var(--p-spacing);
+}
+
+/* Lists: a little more air than a paragraph gap, so a list reads as its own
+   block. Nested lists stay tight against their parent item. */
+.markdown-rendered :is(ul, ol) {
+  margin-block: var(--ed-list-gap);
+}
+.markdown-rendered li :is(ul, ol) {
+  margin-block: 0.2em 0;
+}
+.markdown-rendered :is(ul, ol) + p,
+.markdown-rendered p + :is(ul, ol) {
+  margin-block-start: var(--ed-list-gap);
+}
+
+/* Hyphenate in both modes so line breaks match when you switch. Live Preview
+   needs the lang attribute Obsidian sets on the editor to pick a dictionary. */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content) :is(p, li, blockquote, .cm-line) {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Reading view: the first paragraph has no top margin, so the title needs its
+   own space below it. */
+.markdown-preview-view .inline-title {
+  margin-block-end: var(--ed-title-gap);
+}
+
+/* Live Preview/source: a paragraph break is a blank line, which is normally a
+   full line tall. Shrink blank lines (except the one the cursor is on, so
+   typing feels normal) without touching the leading of the text itself. */
+.markdown-source-view.mod-cm6 .cm-line:has(> br:only-child):not(.cm-active):not(.HyperMD-codeblock) {
+  line-height: var(--ed-blank-line);
+}
+
+/* --------------------------------------------------------------------------
+   2. Content elements
+   -------------------------------------------------------------------------- */
+
+/* Inline code */
+.markdown-rendered code,
+.markdown-source-view .cm-inline-code {
+  font-family: var(--font-monospace-theme);
+  font-size: var(--code-size);
+  font-variant-ligatures: none;
+}
+
+/* Code blocks: a faint wash, soft corners, no border */
+.markdown-rendered pre {
+  font-family: var(--font-monospace-theme);
+  font-size: var(--code-size);
+  font-variant-ligatures: none;
+  background-color: var(--code-background);
+  border: none;
+  border-radius: 6px;
+  padding: 0.7em 0.9em;
+  /* --file-line-width is in em, so the smaller font-size above shrinks the
+     cap to 80%; lift it so blocks span the text column */
+  max-width: none;
+}
+.markdown-rendered pre code {
+  font-size: 1em;            /* avoid double-shrinking inside pre */
+  background: transparent;
+  padding: 0;
+}
+.markdown-source-view .HyperMD-codeblock {
+  font-family: var(--font-monospace-theme);
+  font-size: var(--code-size);
+  font-variant-ligatures: none;
+  background-color: var(--code-background);
+}
+/* Obsidian's cap rule is more specific than the one above, so match it */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-line.HyperMD-codeblock {
+  max-width: calc(var(--file-line-width) / 0.8);
+}
+
+/* Highlights (both modes): a dim wash with a stronger amber bottom line.
+   An inset shadow draws the line without shifting text; "clone" repeats it on
+   every line when a highlight wraps. */
+body :is(.markdown-rendered mark, .markdown-source-view .cm-highlight) {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none;
+  box-shadow: inset 0 -2px 0 var(--ed-highlight-edge);  /* bottom line only */
+  border-radius: 4px 4px 0 0;  /* square bottom so the line runs straight */
+  /* Breathing room inside the outline. Vertical padding on inline text never
+     moves lines; the negative side margins cancel the side padding exactly,
+     so every word stays where it was. */
+  padding: 0.26em 0.2em 0.18em;  /* top, sides, bottom */
+  margin: 0 -0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Block quotes: muted, upright, but real italics stay italic */
+.markdown-rendered blockquote,
+.markdown-source-view .HyperMD-quote {
+  font-style: normal;
+  color: var(--blockquote-color);
+}
+
+.markdown-rendered blockquote :is(em, i),
+.markdown-source-view .HyperMD-quote .cm-em {
+  font-style: italic;
+}
+
+/* Tables: no grid. A hairline under each row, a heavier one under the header,
+   and tabular figures so numeric columns line up. */
+:is(.markdown-rendered, .markdown-source-view) table {
+  border-collapse: collapse;
+  border: none;
+  font-variant-numeric: tabular-nums;
+}
+:is(.markdown-rendered, .markdown-source-view) :is(th, td) {
+  border: none;
+  border-bottom: 1px solid var(--ed-rule);
+  padding: 0.3em 0.7em;
+}
+:is(.markdown-rendered, .markdown-source-view) th {
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: var(--bold-weight);
+  border-bottom: 1.5px solid var(--ed-quiet);
+}
+:is(.markdown-rendered, .markdown-source-view) tr:last-child td {
+  border-bottom: none;
+}
+
+/* Callouts: a thin left rule in a muted version of the callout color, no
+   tinted slab. The title takes the same muted hue; the body is plain text. */
+body .callout {
+  --ed-callout: color-mix(in oklch, var(--callout-color) 55%, var(--ed-grey));
+  background-color: transparent;
+  border: none;
+  border-left: 2px solid var(--ed-callout);
+  border-radius: 0;
+  mix-blend-mode: normal;
+  padding: 0.15em 0 0.15em 1em;
+}
+body .callout-title {
+  padding: 0;
+  gap: 0.4em;
+  align-items: center;
+  color: var(--ed-callout);
+  line-height: var(--line-height-normal);
+}
+body .callout-title-inner {
+  color: var(--ed-callout);
+  font-weight: var(--bold-weight);
+}
+body .callout-icon .svg-icon {
+  color: var(--ed-callout);
+  width: 0.85em;
+  height: 0.85em;
+  stroke-width: 1.75px;
+}
+body .callout-content {
+  padding: 0;
+}
+body .callout-content > :first-child { margin-block-start: 0.15em; }
+body .callout-content > :last-child { margin-block-end: 0; }
+
+/* Task lists: a quiet ring; done items dim instead of being struck through */
+body {
+  --checkbox-radius: 50%;
+  --checkbox-size: 0.8em;
+  --checkbox-color: var(--ed-quiet);
+  --checkbox-color-hover: var(--ed-accent);
+  --checkbox-border-color: var(--ed-quiet);
+  --checkbox-border-color-hover: var(--ed-accent);
+  --checkbox-marker-color: var(--ed-paper);
+  --checklist-done-color: var(--text-faint);
+  --checklist-done-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Code block spacing
+   CodeMirror mis-measures vertical margins on lines, so in Live Preview the
+   space above and below a block is a transparent border on its first and
+   last line, with the background clipped to the padding box so the wash
+   doesn't fill it.
+   -------------------------------------------------------------------------- */
+body {
+  --code-block-gap: 0.9rem;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  padding-inline: 0.9em;
+  background-clip: padding-box;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  border-top: var(--code-block-gap) solid transparent;
+  border-radius: 6px 6px 0 0;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  border-bottom: var(--code-block-gap) solid transparent;
+  border-radius: 0 0 6px 6px;
+}
+/* Reading view: ordinary margins work */
+.markdown-preview-view .el-pre {
+  margin-block: var(--code-block-gap);
+}
+
+/* Horizontal rules: a short centered hairline, like a section break */
+body {
+  --hr-color: var(--ed-rule);
+  --hr-thickness: 1px;
+}
+.markdown-rendered hr {
+  width: 28%;
+  margin: 1.8em auto;
+}
+.markdown-source-view.mod-cm6 .hr {
+  justify-content: center;
+}
+.markdown-source-view.mod-cm6 .hr hr {
+  flex: 0 0 28%;
+}
+
+/* Thin line under links */
+.markdown-rendered a,
+.markdown-source-view .cm-link,
+.markdown-source-view .cm-hmd-internal-link,
+.markdown-source-view .cm-url {
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 0.15em;
+}
+
+/* Bold weight (kept in step with --bold-weight, which dark mode lowers) */
+.markdown-rendered :is(strong, b),
+.markdown-source-view .cm-strong {
+  font-weight: var(--bold-weight, 700);
+}
+
+/* --------------------------------------------------------------------------
+   3. Live Preview / source mode — explicit CodeMirror mappings
+   (variables cover most of this; these make sure nothing slips through)
+   -------------------------------------------------------------------------- */
+.markdown-source-view .cm-strong { color: var(--bold-color); }
+.markdown-source-view .cm-em { color: var(--italic-color); }
+.markdown-source-view .cm-header-1 { color: var(--h1-color); }
+.markdown-source-view .cm-header-2 { color: var(--h2-color); }
+.markdown-source-view .cm-header-3 { color: var(--h3-color); }
+.markdown-source-view :is(.cm-header-4, .cm-header-5, .cm-header-6) {
+  color: var(--h4-color);
+}
+.markdown-source-view .HyperMD-quote {
+  color: var(--blockquote-color);
+}

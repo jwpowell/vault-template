@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Typeset — zen interface
+   A sheet of paper on a quiet desk. The note is the only raised surface;
+   everything else lies flat on the desk and stays out of the way.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Surfaces
+   Two colors only: the page (--ed-paper) and the desk (--ed-desk).
+   -------------------------------------------------------------------------- */
+body.theme-light,
+body.theme-dark {
+  --background-secondary: var(--ed-desk);
+  --background-secondary-alt: var(--ed-desk);
+  --tab-container-background: var(--ed-desk);
+  --tab-background-active: transparent;
+  --titlebar-background: var(--ed-desk);
+  --titlebar-background-focused: var(--ed-desk);
+  --ribbon-background: var(--ed-desk);
+  --ribbon-background-collapsed: var(--ed-desk);
+  --status-bar-background: transparent;
+  --workspace-background-translucent: var(--ed-desk);
+  --file-header-background: transparent;
+
+  /* Floating surfaces are paper too */
+  --menu-background: var(--ed-paper);
+  --popover-background: var(--ed-paper);
+  --modal-background: var(--ed-paper);
+
+  /* Dividers between panes and around the tab bar: gone */
+  --divider-color: transparent;
+  --divider-color-hover: var(--ed-rule);
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+  --titlebar-border-color: transparent;
+  --status-bar-border-color: transparent;
+  --status-bar-border-width: 0;
+  --file-header-border: none;
+
+  /* Muted interface text and icons; the note is the loudest thing on screen */
+  --icon-color: var(--ed-quiet);
+  --icon-color-hover: var(--text-muted);
+  --icon-color-active: var(--text-normal);
+  --icon-color-focused: var(--text-normal);
+  --icon-opacity: 0.8;
+  --icon-opacity-hover: 1;
+  --icon-stroke: 1.5px;
+  --nav-item-color: var(--ed-quiet);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-color-selected: var(--text-normal);
+  --nav-collapse-icon-color: var(--text-faint);
+  --nav-indentation-guide-color: transparent;
+  --tab-text-color: var(--ed-quiet);
+  --tab-text-color-focused: var(--ed-quiet);
+  --tab-text-color-active: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --status-bar-text-color: var(--ed-quiet);
+  --vault-profile-color: var(--ed-quiet);
+  --vault-profile-color-hover: var(--text-normal);
+
+  /* Hover/active: faint washes, never solid blocks */
+  --background-modifier-hover: var(--ed-tint);
+  --background-modifier-active-hover: var(--ed-tint);
+  --nav-item-background-hover: var(--ed-tint);
+  --nav-item-background-active: var(--ed-tint);
+  --nav-item-background-selected: var(--ed-tint);
+  --clickable-icon-radius: 6px;
+
+  /* Scrollbars: invisible until you reach for them */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: transparent;
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--text-normal) 22%, transparent);
+}
+
+/* Remove borders that are drawn directly rather than via variables.
+   The body prefix outranks Obsidian's own rules without !important. */
+body .workspace-ribbon,
+body .workspace-split.mod-left-split,
+body .workspace-split.mod-right-split,
+body .workspace-tab-header-container,
+body .titlebar,
+body .status-bar,
+body .sidebar-toggle-button {
+  border-color: transparent;
+}
+
+/* Tabs are plain labels on the desk: no cards, no separators. These stay
+   !important because Obsidian paints the tab shape with pseudo-elements and
+   an inline-level shadow that selectors alone don't reliably beat. */
+body .workspace-tab-header {
+  background: transparent;
+}
+.workspace-tab-header.is-active {
+  box-shadow: none !important;
+}
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after {
+  display: none !important;
+}
+.workspace-tab-header-inner::after {
+  display: none; /* separators between tabs */
+}
+
+/* A scrollbar thumb appears while its pane is hovered */
+:is(.workspace-leaf-content, .modal, .menu, .suggestion-container):hover {
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--text-normal) 12%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   2. The page — the one raised surface
+   Each tab group in the center is a sheet: rounded, lit from above, casting
+   a layered shadow (a tight contact shadow plus two soft ambient ones).
+   -------------------------------------------------------------------------- */
+body {
+  --page-radius: 10px;
+  --page-gap: 10px;       /* desk showing around the page */
+}
+body.theme-light {
+  --page-shadow:
+    0 0 0 1px rgba(31, 37, 44, 0.06),
+    0 1px 2px rgba(31, 37, 44, 0.08),
+    0 6px 18px rgba(31, 37, 44, 0.09),
+    0 22px 56px rgba(31, 37, 44, 0.12);
+}
+body.theme-dark {
+  --page-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),       /* faint lit edge */
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),  /* light catching the top */
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 8px 22px rgba(0, 0, 0, 0.38),
+    0 26px 64px rgba(0, 0, 0, 0.36);
+}
+
+/* The center area itself is desk; only the sheets on it are paper */
+body .workspace-split.mod-root {
+  background-color: var(--ed-desk);
+  z-index: 1;            /* so page shadows fall across the sidebars */
+}
+/* Ninja Cursor draws its cursor in a fixed layer on <body>; keep that layer
+   above the raised page, or the page hides it. */
+body > .cursorWrapper {
+  z-index: 2;
+}
+/* Let the shadow escape the tab group's box */
+.workspace-split.mod-root .workspace-tabs:not(.mod-stacked) {
+  overflow: visible;
+}
+.workspace-split.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+  margin: 2px var(--page-gap) calc(var(--page-gap) + 4px);
+  border-radius: var(--page-radius);
+  background-color: var(--ed-paper);
+  box-shadow: var(--page-shadow);
+}
+/* Side-by-side sheets shouldn't double the gap between them */
+.workspace-split.mod-root .workspace-split.mod-vertical > .workspace-tabs:not(:last-child):not(.mod-stacked) > .workspace-tab-container {
+  margin-inline-end: calc(var(--page-gap) / 2);
+}
+.workspace-split.mod-root .workspace-split.mod-vertical > .workspace-tabs:not(:first-child):not(.mod-stacked) > .workspace-tab-container {
+  margin-inline-start: calc(var(--page-gap) / 2);
+}
+
+/* Floating menus/popovers are small sheets of the same paper */
+.menu,
+.popover,
+.suggestion-container,
+.modal {
+  background-color: var(--ed-paper);
+  border: none;
+  box-shadow: var(--page-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   3. Quiet — chrome recedes until you reach for it
+   -------------------------------------------------------------------------- */
+body {
+  --zen-rest: 0.45;       /* opacity of resting chrome */
+  --zen-recede: 0.5;      /* opacity of the sidebars while you write */
+  --zen-fade: 180ms ease-out;
+}
+
+/* Breadcrumb/header row, ribbon and status bar rest dim */
+.workspace-split.mod-root .view-header > *,
+.workspace-ribbon > *,
+.status-bar {
+  opacity: var(--zen-rest);
+  transition: opacity var(--zen-fade);
+}
+.workspace-split.mod-root .view-header:is(:hover, :focus-within) > *,
+.workspace-ribbon:hover > *,
+.status-bar:hover {
+  opacity: 1;
+}
+
+/* While the cursor is in a note, the sidebars fade back; hover brings one
+   forward again. */
+.mod-left-split .workspace-tabs,
+.mod-right-split .workspace-tabs {
+  transition: opacity var(--zen-fade);
+}
+.workspace:has(.mod-root .cm-editor.cm-focused) :is(.mod-left-split, .mod-right-split) .workspace-tabs:not(:hover) {
+  opacity: var(--zen-recede);
+}
+
+/* --------------------------------------------------------------------------
+   4. Print / PDF export: plain paper, no screen chrome
+   -------------------------------------------------------------------------- */
+@media print {
+  body {
+    --background-primary: #fff;
+    --text-normal: #000;
+    --ed-rule: #bbb;
+    --code-background: #f2f2f2;
+    --file-line-width: 100%;
+  }
+  .markdown-rendered pre,
+  .callout,
+  .markdown-rendered table {
+    break-inside: avoid;
+  }
+}

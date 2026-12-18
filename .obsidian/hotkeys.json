@@ -1,0 +1,62 @@
+{
+  "harper:harper-jump-to-next-suggestion": [
+    {
+      "modifiers": [],
+      "key": "F8"
+    }
+  ],
+  "harper:harper-jump-to-previous-suggestion": [
+    {
+      "modifiers": [
+        "Shift"
+      ],
+      "key": "F8"
+    }
+  ],
+  "harper:harper-apply-suggestion-1": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "1"
+    }
+  ],
+  "harper:harper-apply-suggestion-2": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "2"
+    }
+  ],
+  "harper:harper-apply-suggestion-3": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "3"
+    }
+  ],
+  "harper:harper-add-word-to-dictionary": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "D"
+    }
+  ],
+  "harper:harper-dismiss-focused-tooltip": [
+    {
+      "modifiers": [],
+      "key": "Escape"
+    }
+  ],
+  "harper:harper-ignore-focused-diagnostic": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "I"
+    }
+  ]
+}

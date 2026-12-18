@@ -1,0 +1,15 @@
+{
+  "textFontFamily": "Newsreader 9pt,Newsreader",
+  "baseFontSizeAction": false,
+  "monospaceFontFamily": "Monaspace Krypton,Monaspace Krypton NF",
+  "interfaceFontFamily": "",
+  "theme": "moonstone",
+  "cssTheme": "",
+  "enabledCssSnippets": [
+    "typeset",
+    "typeset-claudian",
+    "typeset-color",
+    "typeset-zen"
+  ],
+  "showRibbon": true
+}

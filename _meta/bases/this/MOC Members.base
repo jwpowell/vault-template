@@ -1,0 +1,9 @@
+filters:
+  and:
+    - topics.contains(this.file)
+views:
+  - type: table
+    name: View
+    sort:
+      - property: file.name
+        direction: DESC

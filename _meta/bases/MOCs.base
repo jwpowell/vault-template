@@ -1,0 +1,17 @@
+filters:
+  and:
+    - type == "moc"
+    - '!file.inFolder("_meta")'
+views:
+  - type: table
+    name: View
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 160

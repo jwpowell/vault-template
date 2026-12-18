@@ -1,0 +1,40 @@
+/* Typeset companion for Claudian chat: smaller, tighter text so it is distinct from document text.
+   Matches the input box (14 * --claudian-font-px, line-height 1.4). */
+.claudian-container {
+  --claudian-chat-size: calc(14 * var(--claudian-font-px));
+  --claudian-chat-leading: 1.4;
+}
+.claudian-message-content {
+  font-size: var(--claudian-chat-size);
+  line-height: var(--claudian-chat-leading);
+}
+.claudian-message-content :is(p, li, blockquote) {
+  line-height: var(--claudian-chat-leading);
+}
+.claudian-message-content :is(p, ul, ol) {
+  margin-block: 0.4em;
+}
+
+/* Code in chat: monospace runs visually larger than the serif at the same
+   size, so scale it down to sit comfortably beside the message text */
+.claudian-message-content :is(code, pre, pre code),
+.claudian-thinking-content code,
+.claudian-tool-content :is(.claudian-tool-script-code, .claudian-tool-script-output) {
+  font-size: calc(var(--claudian-chat-size) * 0.85);
+  line-height: var(--claudian-chat-leading);
+}
+.claudian-message-content pre code {
+  font-size: 1em; /* already scaled by the pre; avoid double-shrinking */
+}
+
+/* Light mode: lighter code blocks (the default is a heavy grey slab,
+   especially inside the grey user-message bubble) */
+body.theme-light .claudian-message-content pre {
+  background-color: color-mix(in srgb, var(--background-primary) 65%, transparent);
+}
+
+/* Dark mode: code blocks sit lighter than the user-message bubble around them
+   (a faint white wash over whatever is behind, so it works in any bubble) */
+body.theme-dark .claudian-message-content pre {
+  background-color: rgba(255, 255, 255, 0.06);
+}
